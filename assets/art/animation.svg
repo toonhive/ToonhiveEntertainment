@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14254a"/><stop offset="1" stop-color="#0a1226"/></linearGradient>
+<g id="fig">
+<circle cx="0" cy="-150" r="24"/>
+<path d="M0 -126 V-40" stroke-width="16"/>
+</g>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<path d="M40 450 H760" stroke="#2c4a78" stroke-width="3"/>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(150 450)" stroke="#38bdf8" opacity=".35" stroke-width="14"><circle cx="0" cy="-150" r="22" fill="#38bdf8"/><path d="M0 -126 V-50 M0 -50 L-35 0 M0 -50 L30 -5 M0 -110 L-30 -65 M0 -110 L28 -70"/></g>
+<g transform="translate(290 450)" stroke="#38bdf8" opacity=".55" stroke-width="14"><circle cx="0" cy="-156" r="22" fill="#38bdf8"/><path d="M0 -132 V-56 M0 -56 L-15 0 M0 -56 L22 -25 L10 0 M0 -116 L-12 -70 M0 -116 L18 -72"/></g>
+<g transform="translate(430 450)" stroke="#38bdf8" opacity=".75" stroke-width="14"><circle cx="0" cy="-150" r="22" fill="#38bdf8"/><path d="M0 -126 V-50 M0 -50 L30 0 M0 -50 L-35 -5 M0 -110 L30 -65 M0 -110 L-28 -70"/></g>
+<g transform="translate(590 450)" stroke="#ffc533" stroke-width="16"><circle cx="0" cy="-156" r="24" fill="#ffc533"/><path d="M0 -132 V-56 M0 -56 L15 0 M0 -56 L-22 -25 L-10 0 M0 -116 L12 -70 M0 -116 L-18 -72"/></g>
+</g>
+<path d="M150 285 Q220 270 290 280 T430 285 T590 280" stroke="#ff7ad9" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+<g fill="#ff7ad9"><circle cx="150" cy="285" r="6"/><circle cx="290" cy="280" r="6"/><circle cx="430" cy="285" r="6"/><circle cx="590" cy="280" r="6"/></g>
+<rect x="40" y="490" width="720" height="70" rx="12" fill="#101c36" stroke="#2c4a78" stroke-width="2"/>
+<g stroke="#2c4a78" stroke-width="2"><path d="M100 500 v50 M160 500 v50 M220 500 v50 M280 500 v50 M340 500 v50 M400 500 v50 M460 500 v50 M520 500 v50 M580 500 v50 M640 500 v50 M700 500 v50"/></g>
+<g fill="#ffc533"><path d="M100 525 l10 -10 10 10 -10 10z"/><path d="M280 525 l10 -10 10 10 -10 10z"/><path d="M460 525 l10 -10 10 10 -10 10z"/><path d="M640 525 l10 -10 10 10 -10 10z"/></g>
+<rect x="398" y="494" width="4" height="62" fill="#ff5d5d"/>
+<g font-family="monospace" font-size="16" fill="#7aa6d6"><text x="40" y="50">walk_cycle  ·  24 fps</text><text x="660" y="50">frame 12</text></g>
+</svg>
