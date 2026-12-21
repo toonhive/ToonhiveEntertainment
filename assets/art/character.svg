@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#3a5f8f"/><stop offset="1" stop-color="#121e36"/></radialGradient>
+<radialGradient id="head" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#ffc533"/><stop offset="1" stop-color="#b87800"/></radialGradient>
+<radialGradient id="body" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#9fe6ff"/><stop offset=".5" stop-color="#2fa8e6"/><stop offset="1" stop-color="#0f5288"/></radialGradient>
+<radialGradient id="limb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6a7a92"/><stop offset="1" stop-color="#26303f"/></radialGradient>
+<radialGradient id="visor" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5a6c88"/><stop offset="1" stop-color="#0b1222"/></radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<ellipse cx="400" cy="540" rx="170" ry="24" fill="#000" opacity=".35"/>
+<g stroke="#0b1222" stroke-width="6" stroke-linejoin="round">
+<rect x="310" y="430" width="60" height="100" rx="26" fill="url(#limb)"/>
+<rect x="430" y="430" width="60" height="100" rx="26" fill="url(#limb)"/>
+<ellipse cx="335" cy="530" rx="50" ry="22" fill="url(#head)"/>
+<ellipse cx="465" cy="530" rx="50" ry="22" fill="url(#head)"/>
+<rect x="215" y="300" width="56" height="140" rx="28" fill="url(#limb)" transform="rotate(14 243 300)"/>
+<rect x="529" y="300" width="56" height="140" rx="28" fill="url(#limb)" transform="rotate(-14 557 300)"/>
+<circle cx="212" cy="446" r="38" fill="url(#head)"/>
+<circle cx="588" cy="446" r="38" fill="url(#head)"/>
+<path d="M270 300 Q270 270 300 270 H500 Q530 270 530 300 L520 440 Q518 470 488 470 H312 Q282 470 280 440Z" fill="url(#body)"/>
+<rect x="340" y="320" width="120" height="80" rx="18" fill="#0b1222"/>
+<circle cx="400" cy="360" r="26" fill="#ffc533"/>
+<circle cx="400" cy="360" r="12" fill="#fff6cf" stroke="none"/>
+<rect x="280" y="110" width="240" height="170" rx="70" fill="url(#head)"/>
+<rect x="310" y="150" width="180" height="90" rx="40" fill="url(#visor)"/>
+<path d="M400 110 V70" fill="none"/>
+<circle cx="400" cy="62" r="16" fill="#ff5d5d"/>
+<circle cx="265" cy="195" r="22" fill="url(#limb)"/>
+<circle cx="535" cy="195" r="22" fill="url(#limb)"/>
+</g>
+<g fill="#7af0ff"><rect x="345" y="180" width="34" height="30" rx="12"/><rect x="421" y="180" width="34" height="30" rx="12"/></g>
+<g fill="#fff" opacity=".7"><ellipse cx="335" cy="140" rx="28" ry="10" transform="rotate(-20 335 140)"/><ellipse cx="305" cy="300" rx="14" ry="26"/><circle cx="352" cy="186" r="5"/><circle cx="428" cy="186" r="5"/></g>
+</svg>

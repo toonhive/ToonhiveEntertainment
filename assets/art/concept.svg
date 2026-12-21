@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ead7"/><stop offset="1" stop-color="#e2d3b5"/></linearGradient>
+<linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e84a5f"/><stop offset="1" stop-color="#8e1c35"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe6ff"/><stop offset="1" stop-color="#1e72b0"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#paper)"/>
+<g stroke="#c9b893" stroke-width="1" opacity=".6"><path d="M0 120 H800 M0 240 H800 M0 360 H800 M0 480 H800"/></g>
+<g fill="#2b2b3a" opacity=".85">
+<path d="M90 470 L110 330 Q100 300 120 280 Q105 250 125 230 Q150 210 170 235 Q185 255 172 280 Q195 300 188 330 L205 470 H170 L158 380 L145 470Z"/>
+<path d="M245 470 L262 340 L240 300 Q250 270 280 262 Q270 230 295 220 Q325 215 330 245 Q332 262 320 270 Q350 285 345 320 L360 470 H322 L306 390 L290 470Z M335 300 L380 240 L388 248 L345 310Z"/>
+</g>
+<g stroke="#4a4a5a" stroke-width="2" fill="none" opacity=".6">
+<path d="M440 470 L455 330 Q445 300 470 280"/><path d="M560 470 L545 330 Q555 300 530 280"/><ellipse cx="500" cy="235" rx="34" ry="40"/><path d="M470 280 Q500 300 530 280"/><path d="M466 230 h68"/><path d="M500 195 v80"/>
+</g>
+<g stroke="#2b2b3a" stroke-width="4" stroke-linejoin="round">
+<path d="M430 300 Q420 420 400 480 L500 455 L600 480 Q580 420 570 300Z" fill="url(#cape)"/>
+<path d="M465 300 h70 l10 120 h-90z" fill="url(#arm)"/>
+<path d="M465 420 l-8 60 h30 l13 -55 13 55 h30 l-8 -60z" fill="#3b3550"/>
+<circle cx="500" cy="245" r="40" fill="#f2c9a0"/>
+<path d="M458 240 Q460 195 500 195 Q545 195 543 245 Q530 220 500 222 Q472 222 458 240Z" fill="#3b2a5e"/>
+<path d="M460 290 Q500 315 540 290 L535 305 Q500 325 465 305Z" fill="#ffc533"/>
+<circle cx="486" cy="250" r="4" fill="#2b2b3a" stroke="none"/><circle cx="514" cy="250" r="4" fill="#2b2b3a" stroke="none"/>
+<path d="M440 330 l-40 70" stroke-width="14" stroke="#1e72b0"/><path d="M560 330 l35 65" stroke-width="14" stroke="#1e72b0"/>
+<path d="M600 400 l70 -170" stroke="#9fb7cc" stroke-width="10"/><path d="M585 390 h30" stroke="#ffc533" stroke-width="10"/>
+</g>
+<g stroke="#2b2b3a" stroke-width="3">
+<rect x="650" y="300" width="40" height="40" fill="#e84a5f"/><rect x="650" y="345" width="40" height="40" fill="#1e72b0"/><rect x="650" y="390" width="40" height="40" fill="#ffc533"/><rect x="650" y="435" width="40" height="40" fill="#3b2a5e"/>
+</g>
+<g font-family="'Comic Sans MS','Segoe Print',cursive" fill="#3a3a4a" font-size="22"><text x="90" y="520">A</text><text x="270" y="520">B</text><text x="485" y="520">C</text><text x="630" y="282" font-size="18">Palette</text></g>
+<path d="M60 70 Q80 50 120 60 T200 55" stroke="#e84a5f" stroke-width="4" fill="none"/>
+<text x="230" y="70" font-family="'Comic Sans MS','Segoe Print',cursive" font-size="28" fill="#3a3a4a">Hero exploration</text>
+<path d="M590 400 l24 -20" stroke="#e84a5f" stroke-width="3"/>
+</svg>

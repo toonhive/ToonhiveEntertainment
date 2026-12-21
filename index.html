@@ -1,254 +1,716 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToonHive</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-    body { font-family: 'Segoe UI', sans-serif; background: #0e1628; color: white; }
-
-    header {
-      background: #0b111f;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 30px;
-  z-index: 1000;
-
-  /* ✅ Add these lines below */
-  border: 2px solid #38bdf8;
-  border-radius: 10px;
-  box-shadow: 0 0 10px #38bdf8;
-    }
-    header img {
-      height: 80px;
-      margin-right: 30px;
-      border-radius: 6px;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-    }
-    .logo-text {
-      color: #38bdf8;
-      font-size: 3rem;
-      font-weight: bold;
-      text-transform: uppercase;
-       transform: translateX(100px); /* slight shift to the right */
-    }
-    nav ul {
-      display: flex;
-      list-style: none;
-    }
-    nav ul li {
-      margin-left: 20px;
-    }
-    nav ul li a {
-      color: white;
-      text-decoration: none;
-      font-weight: 600;
-      padding-bottom: 3px;
-      border-bottom: 1px dotted transparent;
-    }
-    nav ul li a:hover,
-    nav ul li a.active {
-      color: #22c55e;
-      border-color: #22c55e;
-    }
-
-    section {
-      padding: 100px 30px 60px;
-      max-width: 1200px;
-      margin: auto;
-      text-align: center;
-    }
-
-    h2.section-title {
-      font-size: 2.5rem;
-      font-weight: bold;
-      color: white;
-      margin-bottom: 30px;
-    }
-    .services {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      justify-content: center;
-    }
-    .service-box {
-      flex: 1 1 250px;
-      max-width: 250px;
-    }
-    .service-box h3 {
-      font-size: 1.5rem;
-      color: #22c55e;
-    }
-    .service-box p {
-      color: #d1d5db;
-      font-size: 1rem;
-    }
-
-    .social-icons {
-      text-align: center;
-      margin-top: 50px;
-      padding-bottom: 30px;
-    }
-    .social-icons a {
-      margin: 0 10px;
-      color: white;
-      font-size: 1.3rem;
-    }
-    .social-icons a:hover {
-      color: #22c55e;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToonHive</title>
+<meta name="claude:search" content="Studio website for ToonHive Outsourcing, a 2D and 3D animation and game-art studio. Visitors read about its services, step through its production pipeline, watch the animation demo reel and browse an art gallery of concept art, characters, vehicles, props, environments and VFX with a wireframe comparison slider, and send a project inquiry. Opens with a full-width rhino animation video banner, then a bright sky-blue honeycomb section with a cartoon bee logo, then deep night-blue sections with honey-yellow accents, like a game studio landing page.">
+<meta name="description" content="ToonHive Outsourcing: 2D animation, 3D art and animation, Unity and Unreal development, and data analysis for games and studios worldwide. Based in Hyderabad, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{color-scheme:dark;--night:#0b1730;--deep:#081124;--card:#12223f;--line:#22365c;--sky:#38bdf8;--skyd:#198ec9;--honey:#ffc533;--honeyd:#e8a400;--ink:#eef4ff;--soft:#a9b8d4;--brown:#5a3410}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 Nunito,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(32px,5vw,50px)}
+p{margin:0 0 1em}
+a{color:var(--sky)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:.55em;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:700 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.honey{background:var(--honey);color:#2a1700;box-shadow:0 6px 0 var(--honeyd)}
+.btn.honey:hover{box-shadow:0 8px 0 var(--honeyd)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-<header>
-  <div class="header-left">
-    <img src="assets/avatar.png" alt="ToonHive Logo" />
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--honey);z-index:1100}
+header{position:fixed;inset:0 0 auto;z-index:1000;transition:box-shadow .3s,padding .3s;padding:12px 0;background:rgba(8,17,36,.94);backdrop-filter:blur(10px);box-shadow:0 2px 0 var(--sky)}
+header.solid{box-shadow:0 2px 0 var(--sky),0 0 18px rgba(56,189,248,.35);padding:6px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 26px Fredoka,sans-serif}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{color:var(--honey);font-weight:700}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:10px 12px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:var(--honey);color:#2a1700}
+#menu{display:none;width:48px;height:48px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:940px){
+  #menu{display:block}
+  nav{position:fixed;inset:64px 12px auto;background:var(--deep);border:2px solid var(--sky);border-radius:18px;padding:10px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  nav.open{transform:none;opacity:1;pointer-events:auto}
+  nav ul{flex-direction:column}
+  nav a{padding:14px 16px;font-size:17px}
+}
+</style>
+<div id="bar"></div>
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="ToonHive home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#ffc533" stroke="#5a3410" stroke-width="3"/><rect x="11" y="16" width="18" height="4" rx="2" fill="#5a3410"/><rect x="11" y="24" width="18" height="4" rx="2" fill="#5a3410"/></svg>
+      <span>Toon<b>Hive</b></span>
+    </a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i class="fa-solid fa-bars"></i></button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#hero" class="on">Home</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#art">Art</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
-
-  <div class="header-center">
-    <div class="logo-text">TOONHIVE</div>
-  </div>
-
-  <nav class="header-right">
-    <ul>
-      <li><a href="#home" class="active">HOME</a></li>
-      <li><a href="#about">ABOUT-US</a></li>
-      <li><a href="#services">OUR-SERVICES</a></li>
-      <li><a href="#portfolio">PORTFOLIO</a></li>
-      <li><a href="#contact">CONTACT</a></li>
-    </ul>
-  </nav>
 </header>
 
-  <section id="home">
-    <h2 class="section-title">TRANSFORM YOUR VISION</h2>
-    <p style="color: #9ca3af; font-size: 1.2rem; max-width: 800px; margin: auto;">
-      At <span style="color: #38bdf8; font-weight: bold;">TOONHIVE OUTSOURCING</span>, we are industry experts committed to delivering world-class creative and technical services across the entire production pipeline. Our specialists bring deep experience from mobile games, console development, cinematic animation, and interactive applications. We offer a wide range of services including 2D animations, 3D animations, modeling, texturing, rigging, lighting, rendering, and game asset integration-tailored to meet the needs of studios and developers worldwide.
-    </p>
-  </section>
-
-  <section id="about">
-    <h2 class="section-title">ABOUT-US</h2>
-    <div style="color: #d1d5db; max-width: 800px; margin: auto; text-align: left; font-size: 1rem;">
-      <p style="margin-bottom: 15px;">
-        At <strong>TOONHIVE OUTSOURCING</strong>, we bring your ideas to life with precision and creativity. As specialists in high-quality animation, stylized 3D assets, and engaging mobile game development, we empower studios and creators around the world to push boundaries.
-      </p>
-      <p style="margin-bottom: 15px;">
-        From real-time <strong>UNITY/UNREAL ENGINE PROGRAMMING</strong> to full asset implementation-including 2D, 3D, animations, and game-ready assets-our pipeline is optimized for efficiency and flexibility. We also provide smart, data-driven insights to help you refine user experience and performance.
-      </p>
-      <p style="margin-bottom: 15px;">
-        With a passion for detail and dedication to quality, ToonHive ensures your project stands out in a crowded digital world.
-      </p>
-      <p style="margin-bottom: 15px;">
-        <strong>Partner with us for reliable, scalable, and world-class creative production.</strong>
-      </p>
- <!-- Image inserted here -->
-  <div style="text-align: center; margin-top: 30px;">
-    <img src="assets/About us.png" alt="About Us Visual" style="max-width: 100%; height: auto; border-radius: 10px;" />
+<style>
+#hero{position:relative;z-index:2;margin-top:72px;background:#000;height:min(calc(100svh - 72px),56.25vw);min-height:320px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 46px),calc(50% + 90px) calc(100% - 46px),50% 100%,calc(50% - 90px) calc(100% - 46px),0 calc(100% - 46px))}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000 url(images/rhino-poster.jpg) center/cover}
+.vbtns{position:absolute;right:20px;bottom:66px;z-index:2;display:flex;gap:10px}
+.vbtns button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(8,17,36,.6);color:#fff;font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
+.vbtns button:hover{background:var(--honey);border-color:var(--honey);color:#2a1700}
+.vcue{position:absolute;left:50%;bottom:4px;translate:-50% 0;z-index:2;color:#fff;font-size:20px;text-decoration:none;animation:cue 1.8s infinite}
+@keyframes cue{50%{transform:translateY(6px)}}
+#home{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#5cb8e6 0%,#34aeed 30%,#1a93d0 70%,#147cb3 100%);padding:70px 0 80px;margin-top:-46px}
+#hex{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;text-align:center;display:grid;justify-items:center;gap:14px;padding-top:40px}
+.logo{width:min(640px,94vw);-webkit-mask:radial-gradient(ellipse 74% 80% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(ellipse 74% 80% at 50% 50%,#000 64%,transparent 100%);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.tag{font:600 clamp(22px,3.2vw,32px) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,40,80,.35);margin:0}
+.tag span{display:inline-block;min-width:7ch;color:#2a1700;background:var(--honey);border-radius:12px;padding:0 .35em;box-shadow:0 4px 0 var(--honeyd)}
+.lead{max-width:720px;color:#f3faff;font-size:18px;margin:4px 0 8px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+@media(max-width:600px){#hero{height:auto;aspect-ratio:16/9;min-height:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(50% + 50px) calc(100% - 26px),50% 100%,calc(50% - 50px) calc(100% - 26px),0 calc(100% - 26px))}.vbtns{bottom:36px;right:12px}.vbtns button{width:44px;height:44px}.vcue{display:none}#home{margin-top:-26px}}
+</style>
+<section id="hero" aria-label="ToonHive rhino key-frame animation">
+  <video id="hv" src="images/rhino-th.mp4" poster="images/rhino-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="vbtns">
+    <button id="hvs" aria-label="Turn sound on"><i class="fa-solid fa-volume-xmark"></i></button>
+    <button id="hvp" aria-label="Pause video"><i class="fa-solid fa-pause"></i></button>
   </div>
-</div>
-      
+  <a class="vcue" href="#home" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<section id="home">
+  <canvas id="hex" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <img class="logo" src="assets/avatar.png" alt="ToonHive bee mascot with the words Ideas, Brought to Life" width="1850" height="698">
+    <h1 class="tag">World-class <span id="word">2D animation</span> for studios worldwide</h1>
+    <p class="lead">At <strong>ToonHive Outsourcing</strong>, our specialists bring experience from mobile games, console development, cinematic animation and interactive apps, covering the entire production pipeline.</p>
+    <div class="cta">
+      <a class="btn honey" href="#portfolio"><i class="fa-solid fa-play"></i> Watch our reel</a>
+      <a class="btn ghost" href="#contact"><i class="fa-solid fa-paper-plane"></i> Start a project</a>
     </div>
-  </section>
-
-  <section id="services">
-    <h2 class="section-title">OUR-SERVICES</h2>
-    <div class="services">
-      <div class="service-box">
-        <h3>2D Animations</h3>
-        <p>Hand-drawn and rig-based animations tailored for mobile games and stylized art, using Photoshop, Spine, and Dragonbone.</p>
-      </div>
-      <div class="service-box">
-        <h3>3D Art & Animations</h3>
-        <p>Best Quality 3d Assets, VFX & animations built for console, TV episodes, and mobile games, using Maya, 3ds Max, Blender, Unity, Unreal, Substance Painter, Adobe, etc .</p>
-      </div>
-      <div class="service-box">
-        <h3>Unity & Unreal</h3>
-        <p>Development support from gameplay programming to visual scripting and FX </p>
-      </div>
-      <div class="service-box">
-        <h3>Data Analysis</h3>
-        <p>Metrics and performance insights to optimize user experience and monetization.</p>
-      </div>
-
-<!-- Image below the services -->
-<div style="text-align: center; margin-top: 30px;">
-  <img src="assets/services-banner.png" alt="Services Visual" style="max-width: 100%; height: auto; border-radius: 10px;" />
-</div>
-
-      
-    </div>
-  </section>
-
-  <section id="portfolio">
-    <h2 class="section-title">PORTFOLIO</h2>
-    <p style="color: #d1d5db; max-width: 800px; margin: auto;">
-   Our work spans across games, cinematic trailers, and interactive experiences.
-   Currently showcasing our Animation Demo Reel - 2D & 3D portfolios coming soon!
-    </p>
-      <!-- Portfolio Video -->
-  <div style="margin-top: 20px; text-align: center;">
-    <video width="720" height="405" controls>
-      <source src="images/Animation_Portfolio.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
   </div>
-  </section>
+</section>
 
-  <section id="contact">
-    <h2 class="section-title">CONTACT</h2>
-    <p style="color: #d1d5db; font-size: 1rem; margin-bottom: 30px;">
-      Reach out to us for project inquiries, collaboration, or general questions.
-    </p>
-    <form action="https://formspree.io/f/mgvyjder" method="POST" style="max-width: 500px; margin: auto;">
-      <input type="text" name="name" placeholder="Your Name" style="width: 100%; padding: 10px; margin-bottom: 10px;">
-      <input type="email" name="email" placeholder="Your Email" style="width: 100%; padding: 10px; margin-bottom: 10px;">
-      <textarea name="message" placeholder="Message" rows="4" style="width: 100%; padding: 10px;"></textarea>
-      <input type="submit" value="Send Message" style="margin-top: 10px; padding: 10px 20px; background: #22c55e; border: none; color: black; font-weight: bold; cursor: pointer;">
+<style>
+#about{padding:100px 0;background:var(--night)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.about h2 b{color:var(--honey);font-weight:600}
+.about p{color:var(--soft)}
+.about strong{color:var(--ink)}
+.about figure{margin:0;position:relative}
+.about figure img{border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:2px solid var(--line)}
+.about figure::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:3px dashed var(--sky);border-radius:28px;opacity:.5;z-index:-1}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.pills i{color:var(--honey);margin-right:6px}
+.partner{margin-top:24px;padding:18px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(255,197,51,.16),transparent);border-left:4px solid var(--honey);color:var(--ink);font-weight:700}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<section id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>We bring your ideas to life with <b>precision and creativity</b></h2>
+      <p>As specialists in high-quality animation, stylized 3D assets and engaging mobile game development, we help studios and creators around the world push boundaries.</p>
+      <p>From real-time <strong>Unity and Unreal Engine programming</strong> to full asset implementation (2D, 3D, animations and game-ready assets), our pipeline is built for efficiency and flexibility. We also provide data-driven insights to help you refine user experience and performance.</p>
+      <p>With a passion for detail and dedication to quality, ToonHive makes sure your project stands out in a crowded digital world.</p>
+      <div class="pills">
+        <span><i class="fa-solid fa-gamepad"></i>Mobile games</span>
+        <span><i class="fa-solid fa-tv"></i>Console</span>
+        <span><i class="fa-solid fa-film"></i>Cinematics</span>
+        <span><i class="fa-solid fa-hand-pointer"></i>Interactive apps</span>
+      </div>
+      <div class="partner">Partner with us for reliable, scalable, world-class creative production.</div>
+    </div>
+    <figure class="rv"><img src="assets/About%20us.png" alt="Illustration of a ToonHive developer working on a laptop with game engine icons" width="1536" height="1024" loading="lazy"></figure>
+  </div>
+</section>
+
+<style>
+#pipeline{padding:90px 0;background:var(--deep);border-block:1px solid var(--line)}
+.head{text-align:center;max-width:760px;margin:0 auto 40px}
+.head p{color:var(--soft)}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory;list-style:none;margin:0}
+.steps button{flex:1 0 118px;scroll-snap-align:start;display:grid;justify-items:center;gap:8px;padding:16px 8px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--soft);font:700 15px Nunito,sans-serif;cursor:pointer;transition:.25s;position:relative}
+.steps button i{font-size:24px;width:56px;height:56px;display:grid;place-items:center;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);background:var(--line);color:var(--ink);transition:.25s}
+.steps button.on{border-color:var(--honey);color:var(--ink);transform:translateY(-4px)}
+.steps button.on i{background:var(--honey);color:#2a1700}
+.steps button.done i{background:var(--sky);color:#04263d}
+.track{height:6px;border-radius:6px;background:var(--line);margin:8px 0 26px;overflow:hidden}
+.track div{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--honey));transition:width .5s}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 30px;min-height:140px}
+.stage .n{font:700 64px Fredoka,sans-serif;color:var(--honey);line-height:1}
+.stage h3{font-size:26px;margin-bottom:.25em}
+.stage p{color:var(--soft);margin:0}
+.ctrl{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.ctrl button:hover{border-color:var(--sky)}
+</style>
+<section id="pipeline">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>The whole pipeline, under one hive</h2>
+      <p>Pick any stage to see what we handle. Hire us for one step or the full journey from concept to game-ready asset.</p>
+    </div>
+    <div class="rv">
+      <div class="steps" id="steps" role="tablist" aria-label="Production stages"></div>
+      <div class="track"><div id="trk"></div></div>
+      <div class="stage" id="stage" role="tabpanel" aria-live="polite"><div class="n" id="sn"></div><div><h3 id="st"></h3><p id="sd"></p></div></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="Previous stage"><i class="fa-solid fa-arrow-left"></i></button>
+        <button id="play" aria-label="Pause auto-play"><i class="fa-solid fa-pause"></i></button>
+        <button id="next" aria-label="Next stage"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#services{padding:100px 0;background:var(--night)}
+.banner{border-radius:22px;margin:0 auto 40px;border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 22px;transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d;overflow:hidden}
+.card:hover{border-color:var(--sky);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.card .ic{width:60px;height:60px;display:grid;place-items:center;font-size:26px;background:var(--sky);color:#04263d;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);margin-bottom:16px}
+.card h3{font-size:23px;color:var(--honey)}
+.card p{color:var(--soft);font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tools span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:#bfe8ff}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,0%),rgba(255,197,51,.18),transparent 45%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover::after{opacity:1}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Our services</h2>
+      <p>Creative and technical services tailored to studios and developers worldwide.</p>
+    </div>
+    <img class="banner rv" src="assets/services-banner.png" alt="Icons for character art, creature design, game engines and analytics" width="1536" height="448" loading="lazy">
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+#portfolio{padding:100px 0;background:var(--deep);border-top:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;transition:.2s}
+.filters button.on{background:var(--honey);border-color:var(--honey);color:#2a1700}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work{border-radius:22px;overflow:hidden;background:var(--card);border:2px solid var(--line);transition:transform .3s,opacity .3s}
+.work.hide{display:none}
+.work.big{grid-column:1/-1}
+.reel{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;display:block;width:100%;border:0;padding:0}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(8,17,36,.85));transition:background .3s}
+.reel .pl i{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--honey);color:#2a1700;font-size:32px;padding-left:6px;box-shadow:0 0 0 12px rgba(255,197,51,.25);transition:transform .25s}
+.reel:hover .pl i{transform:scale(1.08)}
+.meta{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.meta h3{margin:0;font-size:22px}
+.meta span{color:var(--soft);font-size:15px}
+.soon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,var(--card) 0 18px,#152a4c 18px 36px)}
+.soon i{font-size:40px;color:var(--sky);margin-bottom:10px}
+.soon b{display:block;font:600 22px Fredoka,sans-serif}
+.soon small{color:var(--soft);font-size:15px}
+@media(max-width:860px){.works{grid-template-columns:minmax(0,1fr)}}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog#lb::backdrop{background:rgba(3,8,18,.88)}
+dialog#lb video{width:100%;border-radius:16px;display:block;background:#000}
+dialog#lb .x{position:absolute;top:-56px;right:0;width:48px;height:48px;border-radius:50%;border:0;background:var(--honey);color:#2a1700;font-size:20px;cursor:pointer}
+</style>
+<style>
+#art{padding:100px 0;background:var(--deep);border-top:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;grid-auto-flow:dense;gap:16px}
+.tile{position:relative;border-radius:20px;overflow:hidden;border:2px solid var(--line);background:var(--card);cursor:zoom-in;padding:0;text-align:left;color:var(--ink);font:inherit;transition:border-color .25s,transform .25s}
+.tile:hover{border-color:var(--honey);transform:translateY(-3px)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.06)}
+.tile .cap{position:absolute;inset:auto 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(5,10,22,.88))}
+.tile .cap b{display:block;font:600 20px Fredoka,sans-serif}
+.tile .cap span{display:block;font-size:14px;color:#c9d6ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.wide{grid-column:span 2}
+.tile.hero{grid-column:span 2;grid-row:span 2;cursor:ew-resize}
+.tile.hide{display:none}
+.ba{position:absolute;inset:0}
+.ba img{position:absolute;inset:0}
+.ba .top{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .knob{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;margin-left:-2px;background:var(--honey);pointer-events:none}
+.ba .knob::after{content:"\f337";font:900 18px "Font Awesome 6 Free";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--honey);color:#2a1700;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,197,51,.25)}
+.ba .lab{position:absolute;top:14px;padding:6px 12px;border-radius:999px;background:rgba(5,10,22,.75);font-weight:700;font-size:13px;pointer-events:none}
+.ba .l1{left:14px}.ba .l2{right:14px}
+.note{text-align:center;color:var(--soft);font-size:14px;margin-top:18px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}}
+@media(max-width:520px){.gal{grid-template-columns:minmax(0,1fr);grid-auto-rows:230px}.tile.wide,.tile.hero{grid-column:auto}.tile.hero{grid-row:span 2}}
+dialog#av{border:0;padding:0;background:transparent;width:min(1000px,94vw);max-width:none;color:var(--ink)}
+dialog#av::backdrop{background:rgba(3,8,18,.9)}
+#av figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+#av img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+#av figcaption{padding:18px 22px}
+#av figcaption b{font:600 24px Fredoka,sans-serif;display:block}
+#av figcaption p{color:var(--soft);margin:.3em 0 0}
+#av .nv{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+#av .nv button{width:48px;height:48px;border-radius:50%;border:0;background:var(--honey);color:#2a1700;font-size:18px;cursor:pointer}
+#av .nv span{color:var(--soft);font-weight:700}
+</style>
+<section id="art">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Art we produce</h2>
+      <p>Concept art, characters, vehicles, props, environments, animation and VFX. We adapt to your art style and technical requirements, from stylized mobile titles to console-quality content.</p>
+    </div>
+    <div class="filters rv" id="artf" role="group" aria-label="Filter art">
+      <button class="on" data-f="all">All</button>
+      <button data-f="2d">2D</button>
+      <button data-f="3d">3D</button>
+      <button data-f="motion">Animation and VFX</button>
+    </div>
+    <div class="gal rv" id="gal"></div>
+    <p class="note">Illustrations show the kind of work in each category.</p>
+  </div>
+  <dialog id="av" aria-label="Artwork viewer">
+    <figure><img id="avi" alt=""><figcaption><b id="avt"></b><p id="avd"></p></figcaption></figure>
+    <div class="nv"><button id="avp" aria-label="Previous artwork"><i class="fa-solid fa-arrow-left"></i></button><span id="avn"></span><button id="avc" aria-label="Close viewer"><i class="fa-solid fa-xmark"></i></button><button id="avx" aria-label="Next artwork"><i class="fa-solid fa-arrow-right"></i></button></div>
+  </dialog>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Portfolio</h2>
+      <p>Our work spans games, cinematic trailers and interactive experiences. Our animation demo reel is live now, with 2D and 3D portfolios coming soon.</p>
+    </div>
+    <div class="filters rv" id="filters" role="group" aria-label="Filter portfolio">
+      <button class="on" data-f="all">All work</button>
+      <button data-f="reel">Demo reel</button>
+      <button data-f="2d">2D</button>
+      <button data-f="3d">3D</button>
+    </div>
+    <div class="works rv">
+      <article class="work big" data-k="reel">
+        <button class="reel" id="reel" aria-label="Play the animation demo reel">
+          <video src="images/Animation_Portfolio.mp4" muted playsinline loop preload="metadata"></video>
+          <span class="pl"><i class="fa-solid fa-play"></i></span>
+        </button>
+        <div class="meta"><h3>Animation demo reel</h3><span><i class="fa-regular fa-clock"></i> 0:43 · 3D character animation</span></div>
+      </article>
+      <article class="work" data-k="2d"><div class="soon"><div><i class="fa-solid fa-pen-nib"></i><b>2D portfolio</b><small>Hand-drawn and rig-based work, coming soon</small></div></div></article>
+      <article class="work" data-k="3d"><div class="soon"><div><i class="fa-solid fa-cube"></i><b>3D portfolio</b><small>Models, textures and VFX, coming soon</small></div></div></article>
+      <article class="work" data-k="2d 3d"><div class="soon"><div><i class="fa-solid fa-envelope-open-text"></i><b>Want to see more?</b><small>Ask us for samples for your genre and style</small></div></div></article>
+    </div>
+  </div>
+  <dialog id="lb" aria-label="Animation demo reel">
+    <button class="x" id="lbx" aria-label="Close video"><i class="fa-solid fa-xmark"></i></button>
+    <video id="lbv" controls playsinline src="images/Animation_Portfolio.mp4"></video>
+  </dialog>
+</section>
+
+<style>
+#contact{padding:100px 0;background:linear-gradient(180deg,var(--night),#0d2042)}
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.contact .info p{color:var(--soft)}
+.line{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line i{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--card);color:var(--honey);font-size:18px}
+.line small{display:block;color:var(--soft);font-size:14px}
+.line a,.line strong{color:var(--ink);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.copy{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--sky);font:700 14px Nunito,sans-serif;cursor:pointer}
+form{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input,textarea{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:13px 14px;transition:border-color .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--sky)}
+.f{margin-bottom:16px}
+.f.bad input,.f.bad textarea{border-color:#ff7a7a}
+.err{color:#ff9d9d;font-size:14px;min-height:1.2em;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:15px;transition:.2s}
+.chips input:checked+span{background:var(--sky);border-color:var(--sky);color:#04263d}
+.chips input:focus-visible+span{outline:3px solid var(--honey);outline-offset:2px}
+.count{float:right;color:var(--soft);font-weight:600;font-size:13px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.btn[disabled]{opacity:.7;cursor:wait}
+#msg{margin-top:14px;padding:14px 16px;border-radius:14px;display:none;font-weight:700}
+#msg.ok{display:block;background:rgba(56,189,248,.15);border:1px solid var(--sky)}
+#msg.no{display:block;background:rgba(255,122,122,.12);border:1px solid #ff7a7a}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:0}form{padding:20px}}
+</style>
+<style>
+#partner{padding:100px 0;background:var(--night)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.pgrid h2 b{color:var(--honey);font-weight:600}
+.pgrid>div>p{color:var(--soft)}
+.vals{display:grid;gap:14px}
+.val{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.val i{width:52px;height:52px;display:grid;place-items:center;font-size:22px;background:var(--honey);color:#2a1700;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.val h3{font-size:21px;margin-bottom:.2em}
+.val p{color:var(--soft);margin:0;font-size:16px}
+.plats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.plat{text-align:center;padding:24px 12px;border-radius:18px;border:2px dashed var(--line);transition:border-color .25s}
+.plat:hover{border-color:var(--sky)}
+.plat i{font-size:34px;color:var(--sky);margin-bottom:10px}
+.plat b{display:block;font:600 19px Fredoka,sans-serif}
+.plat span{color:var(--soft);font-size:14px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr);gap:32px}.plats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="partner">
+  <div class="wrap">
+    <div class="pgrid">
+      <div class="rv">
+        <h2>A creative partner, <b>not just a vendor</b></h2>
+        <p>Great games are built on close, reliable collaboration. We keep our client list focused so every project gets our full attention and creative energy.</p>
+        <p>We treat your goals as our own, work inside your pipeline and style guide, and keep you in the loop from first sketch to final delivery.</p>
+      </div>
+      <div class="vals rv">
+        <div class="val"><i class="fa-solid fa-bullseye"></i><div><h3>Focused attention</h3><p>A small, selective client list means your project never gets lost in a queue.</p></div></div>
+        <div class="val"><i class="fa-solid fa-palette"></i><div><h3>Your style, matched</h3><p>We adapt to your art direction and technical limits, from poly budgets to engine setup.</p></div></div>
+        <div class="val"><i class="fa-solid fa-list-check"></i><div><h3>Clear milestones</h3><p>Agreed checkpoints and regular reviews, so feedback lands early and delivery stays predictable.</p></div></div>
+      </div>
+    </div>
+    <div class="plats rv">
+      <div class="plat"><i class="fa-solid fa-mobile-screen-button"></i><b>Mobile games</b><span>Stylized, performance-friendly assets</span></div>
+      <div class="plat"><i class="fa-solid fa-gamepad"></i><b>Console</b><span>High-detail models and animation</span></div>
+      <div class="plat"><i class="fa-solid fa-film"></i><b>TV and cinematics</b><span>Episodes, trailers and cutscenes</span></div>
+      <div class="plat"><i class="fa-solid fa-hand-pointer"></i><b>Interactive apps</b><span>Real-time Unity and Unreal content</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="info rv">
+      <h2>Let's build something together</h2>
+      <p>Reach out for project inquiries, collaboration or general questions. Tell us what you need and we'll get back to you.</p>
+      <div class="line"><i class="fa-solid fa-envelope"></i><div><small>Email</small><a href="mailto:toonhiveentertainment@gmail.com">toonhiveentertainment@gmail.com</a></div><button class="copy" id="copy" type="button">Copy</button></div>
+      <div class="line"><i class="fa-solid fa-phone"></i><div><small>Phone</small><a href="tel:+918125641777">+91 81256 41777</a></div></div>
+      <div class="line"><i class="fa-solid fa-location-dot"></i><div><small>Studio</small><strong>Hyderabad, Telangana, India</strong></div></div>
+    </div>
+    <form id="form" action="https://formspree.io/f/mgvyjder" method="POST" novalidate class="rv">
+      <div class="f"><label>What do you need?</label>
+        <div class="chips" id="need">
+          <label><input type="checkbox" id="n2d" name="services" value="2D Animation"><span>2D animation</span></label>
+          <label><input type="checkbox" id="n3d" name="services" value="3D Art and Animation"><span>3D art and animation</span></label>
+          <label><input type="checkbox" id="nue" name="services" value="Unity and Unreal"><span>Unity and Unreal</span></label>
+          <label><input type="checkbox" id="nda" name="services" value="Data Analysis"><span>Data analysis</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err"></div></div>
+        <div class="f"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err"></div></div>
+      </div>
+      <div class="f"><label for="message">Message <span class="count" id="count">0 / 1000</span></label><textarea id="message" name="message" rows="5" maxlength="1000" required placeholder="Tell us about your project, style and timeline"></textarea><div class="err"></div></div>
+      <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button class="btn honey" id="send" type="submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+      <div id="msg" role="status"></div>
     </form>
-    
-  <!-- ✅ Insert this below the form -->
-  <div style="margin-top: 20px; color: #ffffff; font-size: 1.1rem; text-align: center;">
-    <p><strong>ADDRESS:</strong> HYDERABAD, TELANGANA, INDIA,PHONE NUMBER :+91-8125641777</p>
   </div>
 </section>
-    
-  </section>
 
-<section id="privacy-policy" style="padding: 20px 20px; background-color: #0f1e13; color: white;">
-  <h2 style="text-align: center; color: #38bdf8;">Privacy Policy</h2>
-  <p style="max-width: 900px; margin: auto; font-size: 0.9rem; line-height: 1.5;">
-    At <strong>ToonHive Outsourcing</strong>, we value your privacy and are committed to protecting your personal data. This Privacy Policy outlines how we collect, use, and safeguard your information when you interact with our website or services.
-  </p>
-  <p><strong>Information We Collect:</strong> We may collect your name, email address, and message when you fill out our contact form. This information is used solely to respond to your inquiries.</p>
-  <p><strong>Use of Information:</strong> Your data will never be sold or shared with third parties. We use the information to provide animation services, project support, and customer communication.</p>
-  <p><strong>Cookies:</strong> We may use cookies to analyze site traffic and improve user experience. You can disable cookies via your browser settings.</p>
-  <p><strong>Data Security:</strong> We implement appropriate security measures to protect your data against unauthorized access.</p>
-  <p><strong>Contact Us:</strong> If you have any questions about this Privacy Policy, please contact us at <strong>toonhiveentertainment@gmail.com</strong> </p>
-  <p style="margin-top: 30px; font-size: 0.9rem; color: #ccc; text-align: center;">
-    © 2025 ToonHive Outsourcing. All rights reserved.
-  </p>
+
+<style>
+#join{padding:80px 0;background:#0d2042}
+.ctas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cta2{position:relative;overflow:hidden;border-radius:26px;padding:40px 34px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;text-decoration:none;color:#fff;transition:transform .25s}
+.cta2:hover{transform:translateY(-4px)}
+.cta2.a{background:linear-gradient(135deg,#1a93d0,#38bdf8)}
+.cta2.b{background:linear-gradient(135deg,#e8a400,#ffc533);color:#2a1700}
+.cta2 h2{font-size:clamp(30px,4vw,44px);margin:0}
+.cta2 p{margin:0;max-width:40ch;font-weight:600}
+.cta2 .go{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.cta2 .bg{position:absolute;right:-30px;top:-30px;font-size:180px;opacity:.16;transition:transform .5s}
+.cta2:hover .bg{transform:rotate(-12deg) scale(1.08)}
+@media(max-width:760px){.ctas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="join">
+  <div class="wrap ctas">
+    <a class="cta2 a rv" href="#contact"><i class="fa-solid fa-handshake bg" aria-hidden="true"></i><h2>Let's partner up</h2><p>Tell us about your game and the art you need. We'll come back with a plan.</p><span class="go">Start a project <i class="fa-solid fa-arrow-right"></i></span></a>
+    <a class="cta2 b rv" href="mailto:toonhiveentertainment@gmail.com?subject=Joining%20ToonHive"><i class="fa-solid fa-users bg" aria-hidden="true"></i><h2>Join the hive</h2><p>Artists, animators and Unity or Unreal developers: send your portfolio to toonhiveentertainment@gmail.com.</p><span class="go">Send your portfolio <i class="fa-solid fa-arrow-right"></i></span></a>
+  </div>
 </section>
 
-
-  <div class="social-icons">
-    <a href="#"><i class="fab fa-facebook"></i></a>
-    <a href="#"><i class="fab fa-twitter"></i></a>
-    <a href="#"><i class="fab fa-instagram"></i></a>
-    <a href="#"><i class="fab fa-linkedin"></i></a>
+<style>
+footer{background:var(--deep);border-top:2px solid var(--sky);padding:50px 0 26px;color:var(--soft);font-size:15px}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.fcols h3{font-size:18px;color:var(--ink);margin-bottom:.7em}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fcols a{color:var(--soft);text-decoration:none}
+.fcols a:hover{color:var(--honey)}
+.fcols .brand{margin-bottom:12px}
+.fbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:34px;padding-top:18px}
+footer button{background:none;border:0;color:var(--sky);font:700 15px Nunito,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+@media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
+#up{position:fixed;right:18px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:var(--honey);color:#2a1700;font-size:18px;cursor:pointer;box-shadow:0 5px 0 var(--honeyd);opacity:0;pointer-events:none;transition:.3s;z-index:900}
+#up.show{opacity:1;pointer-events:auto}
+dialog#pp{max-width:720px;width:92vw;border:2px solid var(--sky);border-radius:22px;background:var(--deep);color:var(--ink);padding:30px}
+dialog#pp::backdrop{background:rgba(3,8,18,.8)}
+dialog#pp h2{font-size:32px;color:var(--sky)}
+dialog#pp p{color:var(--soft);font-size:16px}
+dialog#pp strong{color:var(--ink)}
+dialog#pp .btn{margin-top:8px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#ffc533" stroke="#5a3410" stroke-width="3"/><rect x="11" y="16" width="18" height="4" rx="2" fill="#5a3410"/><rect x="11" y="24" width="18" height="4" rx="2" fill="#5a3410"/></svg><span>Toon<b>Hive</b></span></a>
+        <p>Ideas, brought to life. 2D and 3D art, animation and game development for studios worldwide.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul><li><a href="#about">About us</a></li><li><a href="#services">Services</a></li><li><a href="#art">Art we produce</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#join">Careers</a></li></ul>
+      </div>
+      <div>
+        <h3>Contact us</h3>
+        <ul><li><a href="mailto:toonhiveentertainment@gmail.com"><i class="fa-solid fa-envelope"></i> toonhiveentertainment@gmail.com</a></li><li><a href="tel:+918125641777"><i class="fa-solid fa-phone"></i> +91 81256 41777</a></li><li><i class="fa-solid fa-location-dot"></i> Hyderabad, Telangana, India</li></ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr">2026</span> ToonHive Outsourcing. All rights reserved.</span>
+      <button id="ppo" type="button">Privacy policy</button>
+    </div>
   </div>
+</footer>
+<button id="up" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<dialog id="pp" aria-labelledby="pph">
+  <h2 id="pph">Privacy policy</h2>
+  <p>At <strong>ToonHive Outsourcing</strong>, we value your privacy and are committed to protecting your personal data. This privacy policy outlines how we collect, use and safeguard your information when you interact with our website or services.</p>
+  <p><strong>Information we collect:</strong> We may collect your name, email address and message when you fill out our contact form. This information is used solely to respond to your inquiries.</p>
+  <p><strong>Use of information:</strong> Your data will never be sold or shared with third parties. We use the information to provide animation services, project support and customer communication.</p>
+  <p><strong>Cookies:</strong> We may use cookies to analyze site traffic and improve user experience. You can disable cookies in your browser settings.</p>
+  <p><strong>Data security:</strong> We implement appropriate security measures to protect your data against unauthorized access.</p>
+  <p><strong>Contact us:</strong> If you have any questions about this privacy policy, please contact us at <strong>toonhiveentertainment@gmail.com</strong>.</p>
+  <button class="btn honey" id="ppx" type="button">Close</button>
+</dialog>
 
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header, progress bar, back-to-top, active nav */
+const hdr=$('#top'),bar=$('#bar'),up=$('#up');
+const onScroll=()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  hdr.classList.toggle('solid',y>40);
+  bar.style.width=(h>0?y/h*100:0)+'%';
+  up.classList.toggle('show',y>innerHeight);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+up.onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
+const links=$$('nav a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['hero','about','services','art','portfolio','contact'].forEach(id=>spy.observe(document.getElementById(id)));
+const nav=$('#nav'),menu=$('#menu');
+const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.innerHTML=o?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+links.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+/* reveal on scroll */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rv.observe(el));
+
+/* rotating word */
+const words=['2D animation','3D art','game assets','Unity dev','Unreal dev','rigging','VFX'];
+let wi=0;const wEl=$('#word');
+if(!still)setInterval(()=>{wi=(wi+1)%words.length;wEl.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-40%)',opacity:0}],{duration:200}).onfinish=()=>{wEl.textContent=words[wi];wEl.animate([{transform:'translateY(40%)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:220})}},2200);
+
+/* honeycomb canvas */
+const cv=$('#hex'),cx=cv.getContext('2d');let W,H,cells=[],mx=-999,my=-999;
+const R=34;
+const build=()=>{
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  cells=[];const w=Math.sqrt(3)*R,h=1.5*R;
+  for(let row=-1;row*h<H+R;row++)for(let col=-1;col*w<W+w;col++)cells.push({x:col*w+(row%2?w/2:0),y:row*h,g:0,p:Math.random()*6.28});
+};
+const hexPath=(x,y,r)=>{cx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}cx.closePath()};
+let t=0,vis=true;
+const draw=()=>{
+  cx.clearRect(0,0,W,H);t+=.016;
+  for(const c of cells){
+    const d=Math.hypot(c.x-mx,c.y-my),target=d<160?1-d/160:0;
+    c.g+=(target-c.g)*.12;
+    const shimmer=(Math.sin(t+c.p)+1)*.03;
+    hexPath(c.x,c.y,R-3);
+    cx.strokeStyle=`rgba(255,255,255,${.1+shimmer})`;cx.lineWidth=1.5;cx.stroke();
+    if(c.g>.02){cx.fillStyle=`rgba(255,197,51,${c.g*.55})`;cx.fill()}
+  }
+  if(vis&&!still)requestAnimationFrame(draw);
+};
+build();draw();
+const ro=new ResizeObserver(()=>{build();if(still)draw()});ro.observe(cv);
+const home=$('#home');
+home.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+home.addEventListener('pointerleave',()=>{mx=my=-999});
+new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!still)draw()}).observe(home);
+
+/* hero video: sound and pause buttons; pauses when scrolled away */
+const hv=$('#hv'),hvs=$('#hvs'),hvp=$('#hvp');let hvOn=!still;
+if(still){hv.removeAttribute('autoplay');hv.pause()}
+const setHv=()=>{hvp.innerHTML=hvOn?'<i class="fa-solid fa-pause"></i>':'<i class="fa-solid fa-play"></i>';hvp.setAttribute('aria-label',hvOn?'Pause video':'Play video');hvs.innerHTML=hv.muted?'<i class="fa-solid fa-volume-xmark"></i>':'<i class="fa-solid fa-volume-high"></i>';hvs.setAttribute('aria-label',hv.muted?'Turn sound on':'Turn sound off')};
+hvp.onclick=()=>{hvOn=!hvOn;hvOn?hv.play().catch(()=>{}):hv.pause();setHv()};
+hvs.onclick=()=>{hv.muted=!hv.muted;if(!hv.muted&&hv.paused){hvOn=true;hv.play().catch(()=>{})}setHv()};
+new IntersectionObserver(([e])=>{if(!hvOn)return;e.isIntersecting?hv.play().catch(()=>{}):hv.pause()}).observe(hv);
+setHv();
+
+/* pipeline */
+const stages=[
+ ['fa-pencil','Concept','Briefs, style frames and reference so the look is agreed before production starts.'],
+ ['fa-cube','Modeling','Stylized and game-ready 3D models in Maya, 3ds Max and Blender, built to your poly budget.'],
+ ['fa-palette','Texturing','Hand-painted and PBR textures in Substance Painter and Photoshop that hold up in-engine.'],
+ ['fa-bone','Rigging','Clean, animator-friendly rigs for characters and creatures, plus Spine and DragonBones rigs for 2D.'],
+ ['fa-person-running','Animation','Hand-drawn, rig-based and 3D animation for gameplay, cinematics and TV episodes.'],
+ ['fa-lightbulb','Lighting and rendering','Lighting, VFX and final renders for trailers, cutscenes and marketing shots.'],
+ ['fa-gears','Integration','Assets implemented in Unity or Unreal with gameplay programming, visual scripting and FX support.']
+];
+const stepsEl=$('#steps');let si=0,auto=!still,timer;
+stepsEl.innerHTML=stages.map((s,i)=>`<button role="tab" id="stp${i}" aria-selected="false"><i class="fa-solid ${s[0]}"></i>${s[1]}</button>`).join('');
+const sb=$$('#steps button');
+const show=i=>{
+  si=(i+stages.length)%stages.length;
+  sb.forEach((b,k)=>{b.classList.toggle('on',k===si);b.classList.toggle('done',k<si);b.setAttribute('aria-selected',k===si)});
+  $('#trk').style.width=((si+1)/stages.length*100)+'%';
+  $('#sn').textContent=si+1;$('#st').textContent=stages[si][1];$('#sd').textContent=stages[si][2];
+  const st=$('#stage');if(!still)st.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350});
+};
+const tick=()=>{clearInterval(timer);if(auto)timer=setInterval(()=>show(si+1),4000)};
+const setAuto=a=>{auto=a;$('#play').innerHTML=a?'<i class="fa-solid fa-pause"></i>':'<i class="fa-solid fa-play"></i>';$('#play').setAttribute('aria-label',a?'Pause auto-play':'Start auto-play');tick()};
+sb.forEach((b,i)=>b.onclick=()=>{show(i);setAuto(false)});
+$('#prev').onclick=()=>{show(si-1);setAuto(false)};
+$('#next').onclick=()=>{show(si+1);setAuto(false)};
+$('#play').onclick=()=>setAuto(!auto);
+stepsEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(si+(e.key==='ArrowRight'?1:-1));setAuto(false);sb[si].focus()}});
+show(0);setAuto(auto);
+
+/* services */
+const svc=[
+ ['fa-pen-nib','2D animations','Hand-drawn and rig-based animation tailored for mobile games and stylized art.',['Photoshop','Spine','DragonBones']],
+ ['fa-cube','3D art and animations','High-quality 3D assets, VFX and animation built for console, TV episodes and mobile games.',['Maya','3ds Max','Blender','Substance Painter','Unity','Unreal','Adobe']],
+ ['fa-gamepad','Unity and Unreal','Development support from gameplay programming to visual scripting and FX.',['Gameplay code','Visual scripting','FX','Asset integration']],
+ ['fa-chart-column','Data analysis','Metrics and performance insights to optimize user experience and monetization.',['Player metrics','Performance','Monetization']]
+];
+$('#cards').innerHTML=svc.map(s=>`<article class="card rv"><div class="ic"><i class="fa-solid ${s[0]}"></i></div><h3>${s[1]}</h3><p>${s[2]}</p><div class="tools">${s[3].map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$$('.card').forEach((c,i)=>{
+  c.style.transitionDelay=i*80+'ms';rv.observe(c);
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');
+    if(!still&&e.pointerType==='mouse')c.style.transform=`perspective(700px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`;
+  });
+  c.addEventListener('pointerleave',()=>{c.style.transform='';c.style.transitionDelay='0ms'});
+});
+
+/* portfolio filters, reel preview and lightbox */
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  $$('.work').forEach(w=>w.classList.toggle('hide',f!=='all'&&!w.dataset.k.split(' ').includes(f)));
+});
+const reel=$('#reel'),pv=reel.querySelector('video'),lb=$('#lb'),lbv=$('#lbv');
+if(!still){reel.addEventListener('pointerenter',()=>pv.play().catch(()=>{}));reel.addEventListener('pointerleave',()=>pv.pause())}
+reel.onclick=()=>{pv.pause();lb.showModal();lbv.currentTime=0;lbv.play().catch(()=>{})};
+const closeLb=()=>{lbv.pause();lb.close()};
+$('#lbx').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+lb.addEventListener('close',()=>lbv.pause());
+
+/* copy email */
+$('#copy').onclick=async()=>{
+  const b=$('#copy');
+  try{await navigator.clipboard.writeText('toonhiveentertainment@gmail.com');b.textContent='Copied'}catch{b.textContent='Select it above'}
+  setTimeout(()=>b.textContent='Copy',1800);
+};
+
+/* contact form: validate, send with fetch, show the real result */
+const form=$('#form'),msg=$('#msg'),send=$('#send'),ta=$('#message');
+const count=()=>$('#count').textContent=ta.value.length+' / 1000';
+ta.addEventListener('input',count);count();
+const rules={name:v=>v.trim().length>1||'Please tell us your name.',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())||'Please enter a valid email.',message:v=>v.trim().length>9||'A few more words about your project, please.'};
+const check=el=>{const r=rules[el.id](el.value),f=el.closest('.f');f.classList.toggle('bad',r!==true);f.querySelector('.err').textContent=r===true?'':r;return r===true};
+Object.keys(rules).forEach(id=>{const el=document.getElementById(id);el.addEventListener('blur',()=>check(el));el.addEventListener('input',()=>{if(el.closest('.f').classList.contains('bad'))check(el)})});
+const say=(cls,html)=>{msg.className=cls;msg.innerHTML=html};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const ok=Object.keys(rules).map(id=>check(document.getElementById(id))).every(Boolean);
+  if(!ok){form.querySelector('.bad input,.bad textarea')?.focus();return}
+  send.disabled=true;send.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sending…';msg.className='';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error('status '+r.status);
+    say('ok','<i class="fa-solid fa-circle-check"></i> Thanks! Your message is on its way. We\'ll reply soon.');
+    form.reset();count();
+  }catch(err){
+    say('no','<i class="fa-solid fa-triangle-exclamation"></i> We couldn\'t send your message from here. Please email us at toonhiveentertainment@gmail.com or call +91 81256 41777.');
+  }finally{send.disabled=false;send.innerHTML='<i class="fa-solid fa-paper-plane"></i> Send message'}
+});
+
+/* art gallery */
+const art=[
+ {k:'3d',f:'character',t:'3D characters',d:'Game-ready characters from sculpt to retopology, UVs and textures. Drag to compare the wireframe with the final shaded model.',c:'hero'},
+ {k:'2d',f:'concept',t:'Concept art',d:'Silhouette exploration, costume passes and colour palettes that lock the look before production starts.'},
+ {k:'3d',f:'environment',t:'Environments',d:'Stylized worlds, levels and set pieces with lighting built to show off gameplay.'},
+ {k:'3d',f:'props',t:'Props and weapons',d:'Hero props, weapons and collectibles with clean topology and hand-painted or PBR textures.'},
+ {k:'motion',f:'vfx',t:'VFX',d:'Spells, impacts, pickups and ambient effects for Unity and Unreal.'},
+ {k:'3d',f:'vehicle',t:'Vehicles',d:'Cars, mechs and fantasy rides, modeled and rigged for gameplay or cinematics.',c:'wide'},
+ {k:'motion',f:'animation',t:'Animation',d:'Gameplay cycles, combat moves and cinematic performances, keyframed with weight and personality.'},
+ {k:'2d',f:'rig2d',t:'2D rigging',d:'Spine and DragonBones rigs with mesh deformation, ready for smooth mobile animation.'}
+];
+const gal=$('#gal'),src=f=>'assets/art/'+f+'.svg';
+gal.innerHTML=art.map((a,i)=>a.c==='hero'
+ ?`<div class="tile hero" data-k="${a.k}"><div class="ba" style="--p:55%"><img src="${src('character-wire')}" alt="Wireframe of a 3D robot character" loading="lazy"><img class="top" src="${src(a.f)}" alt="Shaded 3D robot character" loading="lazy"><span class="knob"></span><span class="lab l1">Final</span><span class="lab l2">Wireframe</span><input type="range" min="0" max="100" value="55" aria-label="Compare shaded model with wireframe"></div><div class="cap" style="pointer-events:none"><b>${a.t}</b><span>Drag to compare</span></div></div>`
+ :`<button class="tile ${a.c||''}" data-k="${a.k}" data-i="${i}"><img src="${src(a.f)}" alt="${a.t} illustration" loading="lazy"><span class="cap"><b>${a.t}</b><span>${a.d.split('.')[0]}</span></span></button>`).join('');
+const ba=gal.querySelector('.ba'),rng=ba.querySelector('input');
+rng.addEventListener('input',()=>ba.style.setProperty('--p',rng.value+'%'));
+$('#artf').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#artf button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('#gal .tile').forEach(t=>t.classList.toggle('hide',b.dataset.f!=='all'&&t.dataset.k!==b.dataset.f));
+});
+const av=$('#av');let ai=0;
+const vis2=()=>art.map((a,i)=>i).filter(i=>!gal.children[i].classList.contains('hide'));
+const openArt=i=>{ai=i;const a=art[i],list=vis2();$('#avi').src=src(a.f);$('#avi').alt=a.t+' illustration';$('#avt').textContent=a.t;$('#avd').textContent=a.d;$('#avn').textContent=(list.indexOf(i)+1)+' / '+list.length;if(!av.open)av.showModal()};
+const step=d=>{const list=vis2(),k=list.indexOf(ai);openArt(list[(k+d+list.length)%list.length])};
+gal.addEventListener('click',e=>{const t=e.target.closest('button.tile');if(t)openArt(+t.dataset.i)});
+$('#avp').onclick=()=>step(-1);$('#avx').onclick=()=>step(1);$('#avc').onclick=()=>av.close();
+av.addEventListener('click',e=>{if(e.target===av)av.close()});
+av.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#yr').textContent=new Date().getFullYear();
+
+/* privacy dialog */
+$('#ppo').onclick=()=>$('#pp').showModal();
+$('#ppx').onclick=()=>$('#pp').close();
+$('#pp').addEventListener('click',e=>{if(e.target===$('#pp'))$('#pp').close()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

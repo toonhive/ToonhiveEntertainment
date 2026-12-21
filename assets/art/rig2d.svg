@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd6a8"/><stop offset="1" stop-color="#1b8f8a"/></linearGradient>
+<radialGradient id="fur" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#e2682a"/></radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<g opacity=".15" fill="#fff"><circle cx="120" cy="120" r="80"/><circle cx="700" cy="480" r="120"/></g>
+<ellipse cx="400" cy="530" rx="150" ry="20" fill="#0b4a48" opacity=".4"/>
+<g stroke="#5a2a10" stroke-width="6" stroke-linejoin="round">
+<path d="M520 400 Q640 360 620 260 Q660 340 600 420 Q560 450 520 440Z" fill="url(#fur)"/>
+<ellipse cx="400" cy="400" rx="110" ry="100" fill="url(#fur)"/>
+<ellipse cx="400" cy="420" rx="62" ry="60" fill="#fff1dc"/>
+<ellipse cx="350" cy="505" rx="38" ry="22" fill="url(#fur)"/>
+<ellipse cx="450" cy="505" rx="38" ry="22" fill="url(#fur)"/>
+<ellipse cx="300" cy="390" rx="24" ry="44" fill="url(#fur)" transform="rotate(25 300 390)"/>
+<ellipse cx="500" cy="390" rx="24" ry="44" fill="url(#fur)" transform="rotate(-25 500 390)"/>
+<path d="M300 210 L320 110 L370 180Z" fill="url(#fur)"/><path d="M500 210 L480 110 L430 180Z" fill="url(#fur)"/>
+<circle cx="400" cy="240" r="105" fill="url(#fur)"/>
+<ellipse cx="400" cy="275" rx="60" ry="42" fill="#fff1dc"/>
+</g>
+<g fill="#2b1406"><ellipse cx="362" cy="228" rx="12" ry="16"/><ellipse cx="438" cy="228" rx="12" ry="16"/><ellipse cx="400" cy="262" rx="12" ry="8"/></g>
+<g fill="#fff"><circle cx="366" cy="222" r="4"/><circle cx="442" cy="222" r="4"/></g>
+<path d="M385 285 Q400 298 415 285" stroke="#2b1406" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M400 460 L400 330 L400 190"/><path d="M400 330 L310 370 L285 420"/><path d="M400 330 L490 370 L515 420"/><path d="M400 460 L350 500"/><path d="M400 460 L450 500"/><path d="M400 460 L520 420 L615 300"/><path d="M400 190 L330 140"/><path d="M400 190 L470 140"/>
+</g>
+<g fill="#ffc533" stroke="#5a2a10" stroke-width="3"><circle cx="400" cy="460" r="10"/><circle cx="400" cy="330" r="9"/><circle cx="400" cy="190" r="9"/><circle cx="310" cy="370" r="8"/><circle cx="490" cy="370" r="8"/><circle cx="285" cy="420" r="7"/><circle cx="515" cy="420" r="7"/><circle cx="350" cy="500" r="7"/><circle cx="450" cy="500" r="7"/><circle cx="520" cy="420" r="7"/><circle cx="615" cy="300" r="7"/><circle cx="330" cy="140" r="7"/><circle cx="470" cy="140" r="7"/></g>
+<g fill="none" stroke="#ff4fa3" stroke-width="3" stroke-dasharray="6 6"><circle cx="400" cy="240" r="125"/></g>
+<g font-family="monospace" font-size="16" fill="#043b39"><text x="30" y="40">bones: 13  ·  mesh deform</text></g>
+</svg>
